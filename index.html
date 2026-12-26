@@ -30,6 +30,15 @@ footer{text-align:center;color:#71829a;font-size:11px;padding:15px}
 .subtab.active{background:#1b5da8;color:white;border-color:#2785ff}
 .category{display:inline-block;font-size:11px;color:#a9cfff;background:#173252;border:1px solid #2b527b;border-radius:20px;padding:3px 8px;margin-top:6px}
 @media(max-width:520px){.search-tools{grid-template-columns:1fr}}
+
+.day-group{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#111c2c}
+.day-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:2px 0 8px;color:#cfe2ff}
+.entry-main{min-width:0}.entry-end{display:flex;align-items:center;gap:10px;flex:none}.entry-end strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.day-grand-total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px 4px;margin-top:12px;border-top:2px solid #456080;font-weight:750}
+.project-details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.project-details summary{cursor:pointer;color:#9bcaff;font-weight:650;padding:5px 0;list-style-position:inside}
+.details-content{padding-top:5px}
+@media(max-width:520px){.entry-end{gap:6px;flex-direction:column;align-items:flex-end}.day-heading{font-size:13px}}
 </style>
 </head>
 <body>
@@ -48,13 +57,13 @@ footer{text-align:center;color:#71829a;font-size:11px;padding:15px}
 </section>
 <section id="projects" class="hidden">
 <div class="row"><div><h1>Projekte</h1><div class="muted">Projekte suchen, sortieren und verwalten</div></div><button class="btn smallbtn" id="newProject">＋ Neu</button></div>
-<div class="search-tools"><input id="projectSearch" type="search" placeholder="⌕ Projekte suchen …"><select id="categoryFilter"><option value="">Alle Kategorien</option><option>Arbeit</option><option>Privat</option><option>Entwicklung</option><option>Konstruktion</option><option>Sonstiges</option></select></div>
+<div class="search-tools"><input id="projectSearch" type="search" placeholder="⌕ Projekte suchen …"><select id="categoryFilter"><option value="">Alle Kategorien</option></select></div>
 <div class="subtabs"><button class="subtab active" id="activeProjectsTab">Aktive Projekte</button><button class="subtab" id="archivedProjectsTab">Archiv</button></div>
 <div id="projectList"></div><div id="archiveList" class="hidden"></div>
 </section>
 <section id="reports" class="hidden"><h1>Berichte</h1><div class="muted">Zusammenfassungen deiner Projekte</div><div class="card"><div class="field"><label>Projekt auswählen</label><select id="reportProject"></select></div><div id="reportOutput" class="muted">Wähle ein Projekt aus, um die Zusammenfassung zu sehen.</div><div class="actions no-print"><button class="btn" id="printReport">Zusammenfassung drucken / PDF</button><button class="btn secondary" id="csvReport">CSV exportieren</button></div></div></section>
-<div id="projectModal" class="card hidden no-print"><h2 id="modalTitle">Neues Projekt</h2><div class="field"><label>Projektname</label><input id="projectName" placeholder="z. B. Maschinenentwicklung"></div><div class="field"><label>Beschreibung (optional)</label><input id="projectDescription" placeholder="Kurze Beschreibung"></div><div class="field"><label>Kategorie</label><select id="projectCategory"><option>Arbeit</option><option>Privat</option><option>Entwicklung</option><option>Konstruktion</option><option>Sonstiges</option></select></div><div class="actions"><button class="btn" id="saveProject">Projekt speichern</button><button class="btn secondary" id="cancelProject">Abbrechen</button></div></div>
-<div id="manualModal" class="card hidden no-print"><h2>Arbeitszeit hinzufügen</h2><div class="field"><label>Projekt</label><select id="manualProject"></select></div><div class="field"><label>Aufgabe / Tätigkeit</label><input id="manualTask" placeholder="z. B. Zeichnungserstellung"></div><div class="field"><label>Datum</label><input id="manualDate" type="date"></div><div class="grid" style="grid-template-columns:1fr 1fr"><div class="field"><label>Von</label><input id="manualStart" type="time"></div><div class="field"><label>Bis</label><input id="manualEnd" type="time"></div></div><div class="field"><label>Pause in Minuten</label><input id="manualBreak" type="number" min="0" value="0"></div><div class="actions"><button class="btn" id="saveManual">Eintrag speichern</button><button class="btn secondary" id="cancelManual">Abbrechen</button></div></div>
+<div id="projectModal" class="card hidden no-print"><h2 id="modalTitle">Neues Projekt</h2><div class="field"><label>Projektname</label><input id="projectName" placeholder="z. B. Maschinenentwicklung"></div><div class="field"><label>Beschreibung (optional)</label><input id="projectDescription" placeholder="Kurze Beschreibung"></div><div class="field"><label>Kategorie (eigener Name möglich)</label><input id="projectCategory" list="categoryOptions" placeholder="z. B. Kundenprojekt"><datalist id="categoryOptions"></datalist><div class="small">Du kannst eine vorhandene Kategorie auswählen oder einen eigenen Namen eingeben.</div></div><div class="actions"><button class="btn" id="saveProject">Projekt speichern</button><button class="btn secondary" id="cancelProject">Abbrechen</button></div></div>
+<div id="manualModal" class="card hidden no-print"><h2 id="manualTitle">Arbeitszeit hinzufügen</h2><div class="field"><label>Projekt</label><select id="manualProject"></select></div><div class="field"><label>Aufgabe / Tätigkeit</label><input id="manualTask" placeholder="z. B. Zeichnungserstellung"></div><div class="field"><label>Datum</label><input id="manualDate" type="date"></div><div class="grid" style="grid-template-columns:1fr 1fr"><div class="field"><label>Von</label><input id="manualStart" type="time"></div><div class="field"><label>Bis</label><input id="manualEnd" type="time"></div></div><div class="field"><label>Pause in Minuten</label><input id="manualBreak" type="number" min="0" value="0"></div><div class="actions"><button class="btn" id="saveManual">Eintrag speichern</button><button class="btn secondary" id="cancelManual">Abbrechen</button></div></div>
 </main><footer>ProjektTime · Lokale Speicherung auf diesem Gerät · Keine Cloud</footer>
 <script src="app.js"></script>
 </body></html>
